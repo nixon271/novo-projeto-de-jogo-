@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://lerjkalt4whe"]
+
+[ext_resource type="Script" uid="uid://c3ea6uo18k2xs" path="res://menu.gd" id="1_hsu4v"]
+[ext_resource type="Texture2D" uid="uid://hnyp7wo8l5ud" path="res://Assets Godot Runner/background.png" id="2_mmoso"]
+[ext_resource type="FontFile" uid="uid://bwlo6ww8ls6li" path="res://Assets Godot Runner/PressStart2P-Regular.ttf" id="3_qvcyk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nxpqr"]
+texture = ExtResource("2_mmoso")
+
+[sub_resource type="LabelSettings" id="LabelSettings_qcnrj"]
+font = ExtResource("3_qvcyk")
+font_size = 100
+
+[sub_resource type="Theme" id="Theme_qygre"]
+
+[node name="menu" type="Control" unique_id=15703879]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hsu4v")
+
+[node name="fundo" type="Panel" parent="." unique_id=1118312196]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_nxpqr")
+
+[node name="turtulo" type="Label" parent="." unique_id=1050420983]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 190.0
+offset_right = 882.0
+offset_bottom = 290.0
+text = "Runner"
+label_settings = SubResource("LabelSettings_qcnrj")
+
+[node name="botoes" type="VBoxContainer" parent="." unique_id=1839180376]
+layout_mode = 0
+offset_left = 499.0
+offset_top = 402.0
+offset_right = 648.0
+offset_bottom = 485.0
+theme = SubResource("Theme_qygre")
+
+[node name="jogar" type="Button" parent="botoes" unique_id=36606434]
+layout_mode = 2
+text = "jogar
+"
+
+[node name="sair" type="Button" parent="botoes" unique_id=1916795678]
+layout_mode = 2
+text = "             sair              "
+
+[connection signal="pressed" from="botoes/jogar" to="." method="_on_jogar_pressed"]
+[connection signal="pressed" from="botoes/sair" to="." method="_on_sair_pressed"]

@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://cqu2w3loyhfvq"]
+
+[ext_resource type="Script" uid="uid://b23ee51klkkup" path="res://cenas/jogo.gd" id="1_1frua"]
+[ext_resource type="Texture2D" uid="uid://hnyp7wo8l5ud" path="res://Assets Godot Runner/background.png" id="1_32vai"]
+[ext_resource type="Texture2D" uid="uid://bjy7vc68jq0n4" path="res://Assets Godot Runner/foreground.png" id="2_1frua"]
+[ext_resource type="Texture2D" uid="uid://dv1f3ag25u6aa" path="res://Assets Godot Runner/middleground1.png" id="3_dmxwg"]
+[ext_resource type="Texture2D" uid="uid://bexedebiya3hd" path="res://Assets Godot Runner/middleground2.png" id="4_dtkcs"]
+[ext_resource type="Texture2D" uid="uid://bvj306hkejlnt" path="res://Assets Godot Runner/player.png" id="6_dtkcs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkotw"]
+size = Vector2(1142, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_srya6"]
+atlas = ExtResource("6_dtkcs")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6mw0"]
+atlas = ExtResource("6_dtkcs")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c77ad"]
+atlas = ExtResource("6_dtkcs")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5cfb"]
+atlas = ExtResource("6_dtkcs")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfigh"]
+atlas = ExtResource("6_dtkcs")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_105i5"]
+atlas = ExtResource("6_dtkcs")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8tqj5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_srya6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6mw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c77ad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5cfb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfigh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_105i5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="jogo" type="Node2D" unique_id=211752490]
+script = ExtResource("1_1frua")
+metadata/_edit_vertical_guides_ = [-2.0]
+
+[node name="Fundo1" type="Sprite2D" parent="." unique_id=1608659260]
+position = Vector2(2, -1.9999695)
+scale = Vector2(3.571875, 3.5722222)
+texture = ExtResource("1_32vai")
+centered = false
+
+[node name="Fundo2" type="Sprite2D" parent="." unique_id=244372800]
+position = Vector2(1148, -4)
+scale = Vector2(2.684375, 3.588889)
+texture = ExtResource("1_32vai")
+centered = false
+
+[node name="Mid1" type="Sprite2D" parent="." unique_id=1812425892]
+position = Vector2(13.000002, -1.1920929e-07)
+scale = Vector2(3.590625, 3.5000002)
+texture = ExtResource("3_dmxwg")
+centered = false
+
+[node name="Mid2" type="Sprite2D" parent="." unique_id=421026987]
+position = Vector2(1083.0001, -7)
+scale = Vector2(3.0437493, 3.4222224)
+texture = ExtResource("3_dmxwg")
+centered = false
+
+[node name="Mid3" type="Sprite2D" parent="." unique_id=635044998]
+scale = Vector2(3.5625, 3.511111)
+texture = ExtResource("4_dtkcs")
+centered = false
+
+[node name="Mid4" type="Sprite2D" parent="." unique_id=943790609]
+position = Vector2(1132, -5.999999)
+scale = Vector2(2.7593749, 3.3833334)
+texture = ExtResource("4_dtkcs")
+centered = false
+
+[node name="Chao1" type="Sprite2D" parent="." unique_id=772544664]
+position = Vector2(1.000061, 564)
+scale = Vector2(3.5749998, 1.7812502)
+texture = ExtResource("2_1frua")
+centered = false
+
+[node name="Chao2" type="Sprite2D" parent="." unique_id=1105026344]
+position = Vector2(1139, 564)
+scale = Vector2(3.6398432, 1.757813)
+texture = ExtResource("2_1frua")
+centered = false
+
+[node name="chao corpo" type="StaticBody2D" parent="." unique_id=527683844]
+
+[node name="chaco colisao" type="CollisionShape2D" parent="chao corpo" unique_id=696292499]
+position = Vector2(570, 622)
+shape = SubResource("RectangleShape2D_bkotw")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=250857519]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=844449926]
+position = Vector2(79, 562)
+scale = Vector2(3.3958337, 3.125)
+sprite_frames = SubResource("SpriteFrames_8tqj5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=206683269]
